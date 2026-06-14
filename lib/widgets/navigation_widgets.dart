@@ -7,6 +7,7 @@ import 'package:page_adham/theme/app_colors.dart';
 import 'package:page_adham/theme/app_motion.dart';
 import 'package:page_adham/widgets/luxury_surface.dart';
 import 'package:page_adham/widgets/nav_link.dart';
+import 'package:page_adham/widgets/profile_portrait.dart';
 
 class StickyNavbar extends StatefulWidget {
   const StickyNavbar({
@@ -40,7 +41,9 @@ class _StickyNavbarState extends State<StickyNavbar> {
   }
 
   void _onScroll() {
-    final scrolled = widget.scrollController.offset > 24;
+    final controller = widget.scrollController;
+    if (!controller.hasClients) return;
+    final scrolled = controller.offset > 24;
     if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
   }
 
@@ -53,15 +56,15 @@ class _StickyNavbarState extends State<StickyNavbar> {
       curve: AppMotion.ease,
       padding: EdgeInsets.symmetric(
         horizontal: Responsive.horizontalPadding(context),
-        vertical: 18,
+        vertical: 14,
       ),
       decoration: BoxDecoration(
         color: _scrolled
-            ? AppColors.background.withValues(alpha: 0.72)
+            ? AppColors.background.withValues(alpha: 0.78)
             : Colors.transparent,
         border: Border(
           bottom: BorderSide(
-            color: _scrolled ? AppColors.border : Colors.transparent,
+            color: _scrolled ? AppColors.borderAccent : Colors.transparent,
           ),
         ),
       ),
@@ -71,11 +74,18 @@ class _StickyNavbarState extends State<StickyNavbar> {
             header: true,
             child: GestureDetector(
               onTap: () => navigateToSection(SectionIds.hero),
-              child: Text(
-                AppConstants.name.split(' ').first,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      letterSpacing: -0.3,
-                    ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const ProfileAvatar(size: 34),
+                  const SizedBox(width: 12),
+                  Text(
+                    AppConstants.name.split(' ').first,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          letterSpacing: -0.3,
+                        ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -150,28 +160,62 @@ class MobileNavDrawer extends StatelessWidget {
   }
 }
 
-class ScrollProgressIndicator extends StatelessWidget {
+class ScrollProgressIndicator extends StatefulWidget {
   const ScrollProgressIndicator({required this.scrollController, super.key});
 
   final ScrollController scrollController;
 
   @override
+  State<ScrollProgressIndicator> createState() => _ScrollProgressIndicatorState();
+}
+
+class _ScrollProgressIndicatorState extends State<ScrollProgressIndicator> {
+  @override
+  void initState() {
+    super.initState();
+    widget.scrollController.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.scrollController.removeListener(_onScroll);
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: scrollController,
-      builder: (context, child) {
-        final max = scrollController.position.maxScrollExtent;
-        final progress = max > 0 ? scrollController.offset / max : 0.0;
-        return Align(
-          alignment: Alignment.topCenter,
-          child: FractionallySizedBox(
-            widthFactor: progress.clamp(0.0, 1.0),
-            child: Container(height: 1, color: AppColors.borderStrong),
-          ),
-        );
-      },
+    if (!_isScrollReady(widget.scrollController)) {
+      return const SizedBox.shrink();
+    }
+
+    final position = widget.scrollController.position;
+    final max = position.maxScrollExtent;
+    final progress = max > 0 ? position.pixels / max : 0.0;
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: FractionallySizedBox(
+        widthFactor: progress.clamp(0.0, 1.0),
+        child: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.progressGradient),
+          child: SizedBox(height: 2),
+        ),
+      ),
     );
   }
+}
+
+bool _isScrollReady(ScrollController controller) {
+  if (!controller.hasClients) return false;
+  final position = controller.position;
+  return position.hasContentDimensions && position.hasPixels;
 }
 
 class FloatingScrollTop extends StatelessWidget {
@@ -198,14 +242,20 @@ class FloatingScrollTop extends StatelessWidget {
             curve: AppMotion.enter,
           ),
           child: Container(
-            width: 44,
-            height: 44,
+            width: 46,
+            height: 46,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.surfaceElevated,
-              border: Border.all(color: AppColors.border),
+              gradient: AppColors.surfaceGradient,
+              border: Border.all(color: AppColors.borderAccent),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accent.withValues(alpha: 0.15),
+                  blurRadius: 16,
+                ),
+              ],
             ),
-            child: const Icon(Icons.arrow_upward, size: 18, color: AppColors.textSecondary),
+            child: const Icon(Icons.arrow_upward, size: 18, color: AppColors.accent),
           ),
         ),
       ),

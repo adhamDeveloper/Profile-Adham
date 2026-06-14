@@ -49,7 +49,7 @@ class _PremiumButtonState extends State<PremiumButton> {
               _hovered = false;
               _offset = Offset.zero;
             }),
-            onHover: (e) => _onHover(e, Size(constraints.maxWidth, 44)),
+            onHover: (e) => _onHover(e, Size(constraints.maxWidth, 46)),
             child: GestureDetector(
               onTapDown: (_) => setState(() => _pressed = true),
               onTapUp: (_) => setState(() => _pressed = false),
@@ -63,26 +63,38 @@ class _PremiumButtonState extends State<PremiumButton> {
                   _offset.dy + (_pressed ? 1 : 0),
                   0,
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(980),
-                  color: isPrimary ? AppColors.textPrimary : Colors.transparent,
+                  gradient: isPrimary ? AppColors.brandGradient : null,
+                  color: isPrimary
+                      ? null
+                      : _hovered
+                          ? AppColors.surfaceHover
+                          : Colors.transparent,
                   border: isPrimary
                       ? null
                       : Border.all(
-                          color: _hovered
-                              ? AppColors.borderStrong
-                              : AppColors.border,
+                          color: _hovered ? AppColors.borderAccent : AppColors.border,
                         ),
+                  boxShadow: isPrimary && _hovered
+                      ? [
+                          BoxShadow(
+                            color: AppColors.accent.withValues(alpha: 0.45),
+                            blurRadius: 24,
+                            offset: const Offset(0, 6),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: AnimatedDefaultTextStyle(
                   duration: AppMotion.fast,
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w600,
                     letterSpacing: -0.1,
                     color: isPrimary
-                        ? AppColors.background
+                        ? Colors.white
                         : _hovered
                             ? AppColors.textPrimary
                             : isGhost

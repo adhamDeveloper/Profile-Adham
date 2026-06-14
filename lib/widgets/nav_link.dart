@@ -36,7 +36,7 @@ class _NavLinkState extends State<NavLink> {
                 duration: AppMotion.fast,
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                   letterSpacing: -0.1,
                   color: _hovered ? AppColors.textPrimary : AppColors.textSecondary,
                 ),
@@ -46,9 +46,9 @@ class _NavLinkState extends State<NavLink> {
               AnimatedContainer(
                 duration: AppMotion.fast,
                 curve: AppMotion.ease,
-                width: _hovered ? 16 : 0,
-                height: 1,
-                color: AppColors.textPrimary,
+                width: _hovered ? 20 : 0,
+                height: 2,
+                decoration: const BoxDecoration(gradient: AppColors.brandGradient),
               ),
             ],
           ),
@@ -111,23 +111,29 @@ class _FilterPillStatefulState extends State<_FilterPillStateful> {
           duration: AppMotion.fast,
           curve: AppMotion.ease,
           margin: const EdgeInsets.only(right: 10),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(980),
-            color: widget.selected ? AppColors.surfaceElevated : Colors.transparent,
+            gradient: widget.selected ? AppColors.brandGradient : null,
+            color: widget.selected ? null : AppColors.surface,
             border: Border.all(
-              color: active ? AppColors.borderStrong : AppColors.border,
+              color: active ? AppColors.borderAccent : AppColors.border,
             ),
+            boxShadow: widget.selected
+                ? [
+                    BoxShadow(
+                      color: AppColors.accent.withValues(alpha: 0.3),
+                      blurRadius: 16,
+                    ),
+                  ]
+                : null,
           ),
           child: Text(
             widget.label,
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w400,
-              letterSpacing: -0.1,
-              color: widget.selected
-                  ? AppColors.textPrimary
-                  : AppColors.textSecondary,
+              fontWeight: FontWeight.w500,
+              color: widget.selected ? Colors.white : AppColors.textSecondary,
             ),
           ),
         ),

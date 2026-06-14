@@ -76,7 +76,7 @@ class ServicesSection extends StatelessWidget {
                 for (var i = 0; i < services.length; i++)
                   RevealOnScroll(
                     delay: Duration(milliseconds: i * 70),
-                    child: ServiceCard(service: services[i]),
+                    child: ServiceCard(service: services[i], index: i),
                   ),
               ],
             ),

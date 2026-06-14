@@ -2,7 +2,10 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:page_adham/features/portfolio/domain/models/portfolio_models.dart';
+import 'package:page_adham/theme/app_colors.dart';
 import 'package:page_adham/theme/app_spacing.dart';
+import 'package:page_adham/widgets/gradient_text.dart';
+import 'package:page_adham/widgets/luxury_surface.dart';
 
 class AnimatedCounter extends StatefulWidget {
   const AnimatedCounter({
@@ -30,7 +33,7 @@ class _AnimatedCounterState extends State<AnimatedCounter>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1600),
+      duration: const Duration(milliseconds: 1800),
     );
     _animation = Tween<double>(begin: 0, end: widget.value.toDouble()).animate(
       CurvedAnimation(parent: _controller, curve: const Cubic(0.16, 1, 0.3, 1)),
@@ -46,19 +49,20 @@ class _AnimatedCounterState extends State<AnimatedCounter>
 
   @override
   Widget build(BuildContext context) {
+    final baseStyle = widget.style ?? Theme.of(context).textTheme.displaySmall!;
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
-        return Text(
+        return GradientText(
           '${_animation.value.round()}${widget.suffix}',
-          style: widget.style ?? Theme.of(context).textTheme.displaySmall,
+          style: baseStyle,
+          gradient: AppColors.brandGradientHorizontal,
         );
       },
     );
   }
 }
 
-/// Single ambient orb — GPU-friendly, no grid.
 class AmbientBackground extends StatefulWidget {
   const AmbientBackground({super.key});
 
@@ -75,7 +79,7 @@ class _AmbientBackgroundState extends State<AmbientBackground>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 24),
+      duration: const Duration(seconds: 28),
     )..repeat();
   }
 
@@ -91,7 +95,7 @@ class _AmbientBackgroundState extends State<AmbientBackground>
       animation: _controller,
       builder: (context, child) {
         return CustomPaint(
-          painter: _AmbientPainter(_controller.value),
+          painter: _AuroraPainter(_controller.value),
           size: Size.infinite,
         );
       },
@@ -99,27 +103,42 @@ class _AmbientBackgroundState extends State<AmbientBackground>
   }
 }
 
-class _AmbientPainter extends CustomPainter {
-  _AmbientPainter(this.t);
+class _AuroraPainter extends CustomPainter {
+  _AuroraPainter(this.t);
 
   final double t;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(
-      size.width * 0.65 + sin(t * 2 * pi) * 40,
-      size.height * 0.35 + cos(t * 2 * pi) * 30,
-    );
-    final paint = Paint()
-      ..shader = const RadialGradient(
-        colors: [Color(0x0AFFFFFF), Color(0x00FFFFFF)],
-        stops: [0.0, 1.0],
-      ).createShader(Rect.fromCircle(center: center, radius: size.width * 0.45));
-    canvas.drawCircle(center, size.width * 0.45, paint);
+    final orbs = [
+      _Orb(0.72, 0.28, 0.42, AppColors.accent, 0.14),
+      _Orb(0.18, 0.62, 0.35, AppColors.accentViolet, 0.10),
+      _Orb(0.55, 0.78, 0.28, AppColors.accentCyan, 0.08),
+    ];
+
+    for (final orb in orbs) {
+      final cx = orb.x * size.width + sin(t * 2 * pi + orb.x * 3) * 36;
+      final cy = orb.y * size.height + cos(t * 2 * pi + orb.y * 2) * 28;
+      final radius = orb.radius * size.width;
+      final paint = Paint()
+        ..shader = RadialGradient(
+          colors: [orb.color.withValues(alpha: orb.alpha), Colors.transparent],
+        ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: radius));
+      canvas.drawCircle(Offset(cx, cy), radius, paint);
+    }
   }
 
   @override
-  bool shouldRepaint(covariant _AmbientPainter old) => old.t != t;
+  bool shouldRepaint(covariant _AuroraPainter old) => old.t != t;
+}
+
+class _Orb {
+  const _Orb(this.x, this.y, this.radius, this.color, this.alpha);
+  final double x;
+  final double y;
+  final double radius;
+  final Color color;
+  final double alpha;
 }
 
 class StatRow extends StatelessWidget {
@@ -133,11 +152,10 @@ class StatRow extends StatelessWidget {
       builder: (context, constraints) {
         if (constraints.maxWidth < 640) {
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var i = 0; i < stats.length; i++) ...[
                 _StatCell(stat: stats[i]),
-                if (i < stats.length - 1) const SizedBox(height: AppSpacing.lg),
+                if (i < stats.length - 1) const SizedBox(height: AppSpacing.md),
               ],
             ],
           );
@@ -147,7 +165,7 @@ class StatRow extends StatelessWidget {
           children: [
             for (var i = 0; i < stats.length; i++) ...[
               Expanded(child: _StatCell(stat: stats[i])),
-              if (i < stats.length - 1) const SizedBox(width: AppSpacing.lg),
+              if (i < stats.length - 1) const SizedBox(width: AppSpacing.md),
             ],
           ],
         );
@@ -163,13 +181,63 @@ class _StatCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AnimatedCounter(value: stat.value, suffix: stat.suffix),
-        const SizedBox(height: 6),
-        Text(stat.label, style: Theme.of(context).textTheme.bodyMedium),
-      ],
+    return LuxurySurface(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AnimatedCounter(value: stat.value, suffix: stat.suffix),
+          const SizedBox(height: 8),
+          Text(stat.label, style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+}
+
+class TechPill extends StatefulWidget {
+  const TechPill({required this.label, super.key});
+
+  final String label;
+
+  @override
+  State<TechPill> createState() => _TechPillState();
+}
+
+class _TechPillState extends State<TechPill> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          gradient: _hovered ? AppColors.surfaceGradient : null,
+          color: _hovered ? null : AppColors.surface,
+          border: Border.all(
+            color: _hovered ? AppColors.borderAccent : AppColors.border,
+          ),
+          boxShadow: _hovered
+              ? [
+                  BoxShadow(
+                    color: AppColors.accent.withValues(alpha: 0.15),
+                    blurRadius: 16,
+                  ),
+                ]
+              : null,
+        ),
+        child: Text(
+          widget.label,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: _hovered ? AppColors.textPrimary : AppColors.textSecondary,
+              ),
+        ),
+      ),
     );
   }
 }

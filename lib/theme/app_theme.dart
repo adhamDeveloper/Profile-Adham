@@ -12,8 +12,9 @@ abstract final class AppTheme {
       colorScheme: const ColorScheme.dark(
         surface: AppColors.surface,
         onSurface: AppColors.textPrimary,
-        primary: AppColors.textPrimary,
+        primary: AppColors.accent,
         onPrimary: AppColors.background,
+        secondary: AppColors.accentViolet,
         outline: AppColors.border,
       ),
       textTheme: AppTypography.textTheme(),
@@ -21,9 +22,13 @@ abstract final class AppTheme {
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       hoverColor: AppColors.surfaceHover,
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(AppColors.borderStrong),
+        radius: const Radius.circular(8),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: AppColors.surfaceElevated,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.border),
@@ -34,7 +39,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.borderStrong),
+          borderSide: const BorderSide(color: AppColors.borderAccent, width: 1.5),
         ),
         labelStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
         hintStyle: const TextStyle(color: AppColors.textMuted),

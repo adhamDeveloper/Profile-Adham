@@ -97,9 +97,11 @@ Output is in `build/web/`.
 Edit `lib/core/constants/app_constants.dart`:
 
 ```dart
-static const String email = 'your@email.com';
-static const String githubUrl = 'https://github.com/yourusername';
-static const String linkedInUrl = 'https://linkedin.com/in/yourusername';
+static const String email = 'adhammheeb99@gmail.com';
+static const String githubUrl = 'https://github.com/adhamDeveloper';
+static const String linkedInUrl = 'https://www.linkedin.com/in/adham-alashi/';
+static const String khamsatUrl = 'https://khamsat.com/user/adham_alashi';
+static const String mostaqlUrl = 'https://mostaql.com/u/Adham_Al_Ashi';
 ```
 
 ### EmailJS Setup

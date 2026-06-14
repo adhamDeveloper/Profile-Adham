@@ -19,8 +19,18 @@ class SectionHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(eyebrow.toUpperCase(), style: Theme.of(context).textTheme.labelLarge),
-        const SizedBox(height: AppSpacing.sm),
+        Row(
+          children: [
+            Container(
+              width: 28,
+              height: 2,
+              decoration: const BoxDecoration(gradient: AppColors.brandGradient),
+            ),
+            const SizedBox(width: 12),
+            Text(eyebrow.toUpperCase(), style: Theme.of(context).textTheme.labelLarge),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.md),
         Text(title, style: Theme.of(context).textTheme.displaySmall),
         if (subtitle != null) ...[
           const SizedBox(height: AppSpacing.md),
@@ -39,9 +49,25 @@ class SectionDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
-      child: Divider(height: 1, thickness: 1, color: AppColors.border),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
+      child: Row(
+        children: [
+          Expanded(child: Container(height: 1, color: AppColors.border)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: AppColors.brandGradient,
+              ),
+            ),
+          ),
+          Expanded(child: Container(height: 1, color: AppColors.border)),
+        ],
+      ),
     );
   }
 }

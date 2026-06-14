@@ -36,7 +36,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'Bloc', 'Firebase', 'Charts'],
           category: 'Finance',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
         ProjectModel(
           id: 'voyager',
@@ -46,7 +46,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'Supabase', 'Maps', 'REST API'],
           category: 'Travel',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
         ProjectModel(
           id: 'pulsefit',
@@ -56,7 +56,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'Firebase', 'HealthKit', 'CI/CD'],
           category: 'Health',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
         ProjectModel(
           id: 'artisan',
@@ -66,7 +66,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'Stripe', 'Bloc', 'Responsive UI'],
           category: 'E-Commerce',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
         ProjectModel(
           id: 'nexus',
@@ -76,7 +76,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'WebSocket', 'Supabase', 'Clean Architecture'],
           category: 'Social',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
         ProjectModel(
           id: 'edulearn',
@@ -86,7 +86,7 @@ class PortfolioRepository {
           technologies: ['Flutter', 'Firebase', 'Video Player', 'Analytics'],
           category: 'Education',
           demoUrl: 'https://example.com',
-          githubUrl: 'https://github.com/adhamalashi',
+          githubUrl: 'https://github.com/adhamDeveloper',
         ),
       ];
 

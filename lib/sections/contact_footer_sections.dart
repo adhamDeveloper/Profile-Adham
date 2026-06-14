@@ -64,6 +64,7 @@ class ContactSection extends StatelessWidget {
                             const SizedBox(height: AppSpacing.lg),
                             Wrap(
                               spacing: 12,
+                              runSpacing: 12,
                               children: [
                                 PremiumButton(
                                   label: 'GitHub',
@@ -74,6 +75,16 @@ class ContactSection extends StatelessWidget {
                                   label: 'LinkedIn',
                                   variant: PremiumButtonVariant.ghost,
                                   onPressed: () => _launch(AppConstants.linkedInUrl),
+                                ),
+                                PremiumButton(
+                                  label: 'Khamsat',
+                                  variant: PremiumButtonVariant.ghost,
+                                  onPressed: () => _launch(AppConstants.khamsatUrl),
+                                ),
+                                PremiumButton(
+                                  label: 'Mostaql',
+                                  variant: PremiumButtonVariant.ghost,
+                                  onPressed: () => _launch(AppConstants.mostaqlUrl),
                                 ),
                               ],
                             ),
@@ -184,6 +195,8 @@ class FooterSection extends StatelessWidget {
                 children: [
                   _FooterLink(label: 'GitHub', onTap: () => _launch(AppConstants.githubUrl)),
                   _FooterLink(label: 'LinkedIn', onTap: () => _launch(AppConstants.linkedInUrl)),
+                  _FooterLink(label: 'Khamsat', onTap: () => _launch(AppConstants.khamsatUrl)),
+                  _FooterLink(label: 'Mostaql', onTap: () => _launch(AppConstants.mostaqlUrl)),
                   _FooterLink(
                     label: 'Email',
                     onTap: () => _launch('mailto:${AppConstants.email}'),

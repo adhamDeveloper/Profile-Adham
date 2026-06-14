@@ -10,6 +10,7 @@ import 'package:page_adham/sections/projects_section.dart';
 import 'package:page_adham/sections/stats_testimonials_sections.dart';
 import 'package:page_adham/sections/tech_stack_section.dart';
 import 'package:page_adham/widgets/navigation_widgets.dart';
+import 'package:page_adham/widgets/section_shell.dart';
 
 class PortfolioPage extends StatefulWidget {
   const PortfolioPage({super.key});
@@ -42,6 +43,9 @@ class _PortfolioPageState extends State<PortfolioPage> {
   }
 
   void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return;
     final show = _scrollController.offset > 500;
     if (show != _showFab) setState(() => _showFab = show);
   }
@@ -53,8 +57,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
   }
 
   double _navbarHeight(BuildContext context) {
-    if (Responsive.isMobile(context) && _menuOpen) return 280;
-    return 64;
+    if (Responsive.isMobile(context) && _menuOpen) return NavBarLayout.mobileMenuHeight;
+    return NavBarLayout.barHeight;
   }
 
   @override
@@ -95,13 +99,13 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   child: Column(
                     children: [
                       HeroSection(sectionKey: _keys[SectionIds.hero]!),
-                      AboutSection(sectionKey: _keys[SectionIds.about]!),
-                      TechStackSection(sectionKey: _keys[SectionIds.techStack]!),
-                      ProjectsSection(sectionKey: _keys[SectionIds.projects]!),
-                      ExperienceSection(sectionKey: _keys[SectionIds.experience]!),
-                      ServicesSection(sectionKey: _keys[SectionIds.services]!),
-                      TestimonialsSection(sectionKey: _keys[SectionIds.testimonials]!),
-                      ContactSection(sectionKey: _keys[SectionIds.contact]!),
+                      SectionShell(washIndex: 0, showTopLine: true, child: AboutSection(sectionKey: _keys[SectionIds.about]!)),
+                      SectionShell(washIndex: 1, child: TechStackSection(sectionKey: _keys[SectionIds.techStack]!)),
+                      SectionShell(washIndex: 2, child: ProjectsSection(sectionKey: _keys[SectionIds.projects]!)),
+                      SectionShell(washIndex: 0, child: ExperienceSection(sectionKey: _keys[SectionIds.experience]!)),
+                      SectionShell(washIndex: 1, child: ServicesSection(sectionKey: _keys[SectionIds.services]!)),
+                      SectionShell(washIndex: 2, child: TestimonialsSection(sectionKey: _keys[SectionIds.testimonials]!)),
+                      SectionShell(washIndex: 0, child: ContactSection(sectionKey: _keys[SectionIds.contact]!)),
                       const FooterSection(),
                     ],
                   ),
@@ -143,7 +147,10 @@ class _NavbarDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Material(color: Colors.transparent, child: child);
+    return SizedBox(
+      height: height,
+      child: Material(color: Colors.transparent, child: child),
+    );
   }
 
   @override

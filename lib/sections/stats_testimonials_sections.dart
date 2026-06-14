@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:page_adham/core/utils/responsive.dart';
 import 'package:page_adham/features/portfolio/data/repositories/portfolio_repository.dart';
 import 'package:page_adham/theme/app_spacing.dart';
 import 'package:page_adham/widgets/contact_form.dart';
@@ -16,7 +15,6 @@ class TestimonialsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final testimonials = _repo.getTestimonials();
-    final columns = Responsive.gridColumns(context, mobile: 1, tablet: 2, desktop: 3);
 
     return SectionContainer(
       sectionKey: sectionKey,
@@ -33,22 +31,19 @@ class TestimonialsSection extends StatelessWidget {
                   title: 'Trusted by teams who care about craft.',
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 20,
-                    mainAxisSpacing: 20,
-                    childAspectRatio: Responsive.isMobile(context) ? 1.15 : 1.05,
-                  ),
-                  itemCount: testimonials.length,
-                  itemBuilder: (context, index) {
-                    return RevealOnScroll(
-                      delay: Duration(milliseconds: index * 90),
-                      child: TestimonialCard(testimonial: testimonials[index]),
-                    );
-                  },
+                Column(
+                  children: [
+                    for (var i = 0; i < testimonials.length; i++)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          bottom: i < testimonials.length - 1 ? AppSpacing.md : 0,
+                        ),
+                        child: RevealOnScroll(
+                          delay: Duration(milliseconds: i * 90),
+                          child: TestimonialCard(testimonial: testimonials[i]),
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),

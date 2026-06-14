@@ -69,7 +69,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                       for (var i = 0; i < projects.length; i++)
                         RevealOnScroll(
                           delay: Duration(milliseconds: i * 60),
-                          child: ProjectCard(project: projects[i]),
+                          child: ProjectCard(project: projects[i], index: i),
                         ),
                     ],
                   ),
