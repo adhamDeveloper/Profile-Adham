@@ -1,0 +1,2 @@
+# If this file exists in the deployed site root, GitHub Pages skips Jekyll.
+# The CI workflow also creates this in build/web before upload.

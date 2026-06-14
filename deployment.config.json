@@ -1,0 +1,9 @@
+{
+  "hosting": "github-pages",
+  "baseHref": "/page_adham/",
+  "siteUrl": "https://adhamalashi.github.io/page_adham/",
+  "buildCommand": "flutter build web --release --base-href \"/page_adham/\" --no-wasm-dry-run --tree-shake-icons",
+  "outputDirectory": "build/web",
+  "deployBranch": "main",
+  "notes": "Change baseHref and siteUrl if your GitHub repository name differs. CI uses the repository name automatically."
+}

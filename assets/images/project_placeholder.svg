@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A1A1A"/>
+      <stop offset="50%" style="stop-color:#252525"/>
+      <stop offset="100%" style="stop-color:#141414"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C9A962;stop-opacity:0.6"/>
+      <stop offset="100%" style="stop-color:#8B7355;stop-opacity:0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="60" y="80" width="680" height="340" rx="16" fill="none" stroke="url(#accent)" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="400" cy="220" r="48" fill="none" stroke="#C9A962" stroke-width="1.5" opacity="0.4"/>
+  <path d="M380 220 L395 235 L420 205" fill="none" stroke="#C9A962" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <text x="400" y="320" text-anchor="middle" fill="#666" font-family="system-ui,sans-serif" font-size="14" letter-spacing="4">PROJECT</text>
+</svg>
